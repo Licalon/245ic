@@ -1,8 +1,7 @@
 {
   "remove": [
-    {"code": "Os(wy)",  "dates": ["2026-10-19", "2026-10-26"], "note": "Bazy danych – wykłady odwołane"},
-    {"code": "Os(lab)", "dates": ["2026-10-21"],               "note": "Bazy danych – laboratorium odwołane"},
-    {"code": "Ja(ćw)", "dates": ["2026-10-20"],                 "note": "Język angielski – przeniesiony na późniejszą godzinę"},
+
+    {"code": "Ja(ćw)", "dates": ["2026-10-20"], "note": "Język angielski – przeniesiony na późniejszą godzinę"},
     {"code": "Ozo(wy)",  "dates": ["2026-10-30"], "note": "wykłady odwołane"}
   ],
   "add": [
