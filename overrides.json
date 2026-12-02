@@ -1,11 +1,9 @@
 {
   "remove": [
-
     {"code": "Ja(ćw)", "dates": ["2026-10-20"], "note": "Język angielski – przeniesiony na późniejszą godzinę"},
     {"code": "Ozo(wy)",  "dates": ["2026-10-30"], "note": "wykłady odwołane"}
   ],
   "add": [
-    {"date": "2027-02-01", "hours": [9, 10], "code": "Os(egz.0)", "who": "TrPa", "room": "", "grp": "242I; 245I", "note": "Egzamin zerowy z Baz danych (i przeniesiony wykład)"},
     {"date": "2026-10-20", "time": ["13:15", "15:30"], "code": "Ja(ćw)", "who": "JaSo", "room": "", "grp": "245IC_A", "note": "Język angielski przeniesiony na 13:15–15:30"}
   ]
 }
