@@ -2,7 +2,9 @@
   "remove": [
     {"code": "Ja(ćw)", "dates": ["2026-10-20"], "note": "Język angielski – przeniesiony na późniejszą godzinę"},
     {"code": "Ozo(wy)",  "dates": ["2026-10-30"], "note": "wykłady odwołane"}, 
-    {"code": "Hsk(w)",  "dates": ["2026-12-09"], "note": "wykłady przeniesione na styczeń"}
+    {"code": "Hsk(w)",  "dates": ["2026-12-09"], "note": "wykłady przeniesione na styczeń"}, 
+    {"code": "Hsk(w)",  "dates": ["2026-12-10"], "note": "wykłady przeniesione na styczeń"},
+    {"code": "Hsk(lab)",  "dates": ["2026-12-10"], "note": "wykłady przeniesione na styczeń"}
   ],
   "add": [
     
