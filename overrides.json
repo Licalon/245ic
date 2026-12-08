@@ -5,7 +5,7 @@
     {"code": "Hsk(w)",  "dates": ["2026-12-09"], "note": "wykłady przeniesione na styczeń"}, 
     {"code": "Hsk(w)",  "dates": ["2026-12-10"], "note": "wykłady przeniesione na styczeń"},
     {"code": "Hsk(lab)",  "dates": ["2026-12-10"], "note": "wykłady przeniesione na styczeń"}, 
-    {"code": "Hsk(w)",  "dates": ["2026-12-18"], "note": "przeniesione laboratorium"} 
+    {"code": "Bsp(lab)",  "dates": ["2026-12-18"], "note": "przeniesione laboratorium"} 
   ],
   "add": [
     
