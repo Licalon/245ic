@@ -7,7 +7,7 @@
     {"code": "Ja(ćw)", "dates": ["2026-10-20"],                 "note": "Język angielski – przeniesiony na późniejszą godzinę"},
     {"code": "Ozo(wy)",  "dates": ["2026-10-30"], "note": "wykłady odwołane"},
     {"code": "Hsk", "dates": ["2026-12"], "note": "Hardening systemów komputerowych – zajęcia w grudniu odwołane"},
-    {"code": "Bsp1(lab)", "dates": ["2026-12-18"], "hours": [5, 9], "note": "Bezpieczeństwo systemów przechowywania danych – laboratorium przeniesione na godz. 1–3"}
+    {"code": "Bsp", "dates": ["2026-12-18"], "hours": [5, 9], "note": "Bezpieczeństwo systemów przechowywania danych – laboratorium przeniesione na godz. 1–3"}
   ],
   "add": [
     {"date": "2027-02-01", "hours": [9, 10], "code": "Os(egz.0)", "who": "TrPa", "room": "", "grp": "242I; 245I", "note": "Egzamin zerowy z Baz danych (i przeniesiony wykład)"},
