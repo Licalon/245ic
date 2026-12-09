@@ -151,29 +151,34 @@ def apply_overrides(events, meta, path):
                 lo, hi = re.findall(r"\d{4}-\d{2}-\d{2}", t); out += [k for k in sorted(where) if lo <= k <= hi]; explicit = False
             else: out += re.findall(r"\d{4}-\d{2}-\d{2}", t)
         return out, explicit
-    crosses = []
+    crosses, log = [], []   # log = raport "co zrobiła każda korekta" (pokazywany pod planem)
     def canon(code):  # "Bsp(wy)" -> "Bsp1(wy)": dopasuj kod do tego, który naprawdę jest w planie (bez względu na cyfrę)
         base, sep, rest = code.partition("(")
         keys = set(meta["subj"]) | {e[5].split("(")[0] for e in events}
-        if base in keys: return code
-        hit = [k for k in keys if k.rstrip("0123456789") == base.rstrip("0123456789")]
+        strip = lambda x: x.rstrip("0123456789").lower()      # wielkość liter i cyfra na końcu nie mają znaczenia
+        hit = [k for k in keys if k.lower() == base.lower()] or [k for k in keys if strip(k) == strip(base)]
         if len(hit) == 1: return hit[0] + sep + rest
         bad(f"kod {code} nie występuje w planie – blok będzie bez koloru"); return code
     for r in ov.get("remove", []):
-        code = canon(r["code"]); ds, explicit = dates_in(r["dates"])
+        code = canon(r["code"]); ds, explicit = dates_in(r["dates"]); nday = 0
         if not ds: bad(f"brak poprawnych dat (RRRR-MM-DD) w wpisie usuwającym {r['code']}")
         for iso in ds:
             if iso not in where: bad(f"data {iso} jest spoza planu – pomijam usunięcie"); continue
-            d, w = where[iso]; out = []; hit = False
+            d, w = where[iso]; out = []; hit = False; rows = []
             for e in events:
-                if e[0] == d and e[1] <= w <= e[2] and e[5].startswith(code) and (not r.get("hours") or e[3] <= r["hours"][1] and e[4] >= r["hours"][0]):
-                    hit = True
+                if e[0] == d and e[1] <= w <= e[2] and e[5].lower().startswith(code.lower()) and (not r.get("hours") or e[3] <= r["hours"][1] and e[4] >= r["hours"][0]):
+                    hit = True; rows.append(f"{e[3]}–{e[4]}")
                     crosses.append([e[0], w, w, e[3], e[4], e[5], e[6], e[7], e[8], r.get("note") or "Odwołane", None, None, None, 1])
                     if e[1] <= w - 1: out.append(e[:2] + [w - 1] + e[3:])
                     if w + 1 <= e[2]: out.append([e[0], w + 1] + e[2:])
                 else: out.append(e)
             events = out
-            if not hit and explicit: print(f"UWAGA: {iso} {code} – nie ma takich zajęć w planie (już usunięte przez uczelnię?)")
+            if hit: nday += 1
+            if hit and explicit: log.append(f"✓ usunięto {iso} {code} (godz. {', '.join(rows)})")
+            if not hit and explicit:
+                print(f"UWAGA: {iso} {code} – nie ma takich zajęć w planie (już usunięte przez uczelnię?)")
+                log.append(f"✗ {iso} {code}: w planie uczelni nie ma takich zajęć (inny kod lub godziny?)")
+        if not explicit: log.append(f"✓ {code}: usunięto zajęcia w {nday} dniach ({', '.join(map(str, r['dates']))})")
     for a in ov.get("add", []):
         ds, _ = dates_in(a["date"])
         if not ds or ds[0] not in where: bad(f"data {a['date']} jest spoza planu – pomijam dodanie"); continue
@@ -188,10 +193,13 @@ def apply_overrides(events, meta, path):
         else:
             r1, r2 = a["hours"]
         clash = [e for e in events if e[0] == d and e[1] <= w <= e[2] and e[3] <= r2 and e[4] >= r1]
-        if any(e[5] == code for e in clash):
-            print(f"INFO: {ds[0]} {code} – uczelnia już ma takie zajęcia w tym terminie, pomijam korektę"); continue
+        if any(e[5].lower() == code.lower() for e in clash):
+            print(f"INFO: {ds[0]} {code} – uczelnia już ma takie zajęcia w tym terminie, pomijam korektę")
+            log.append(f"• {ds[0]} {code}: pominięto dodanie – uczelnia już ma takie zajęcia w tym terminie"); continue
         if clash: print(f"UWAGA: {ds[0]} godz. {r1}-{r2} nakłada się na: {[e[5] for e in clash]}")
         events.append([d, w, w, r1, r2, code, a.get("who", ""), a.get("room", ""), a.get("grp", ""), a.get("note", "Zmiana ręczna")] + extra)
+        log.append(f"✓ dodano {ds[0]} {code} (godz. {r1}–{r2})")
+    meta["log"] = log
     return crosses + events        # krzyżyki (odwołane zajęcia) rysowane jako pierwsze, pod nowymi blokami
 
 def main():
