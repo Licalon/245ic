@@ -11,6 +11,7 @@
   ],
   "add": [
     {"date": "2027-02-01", "hours": [9, 10], "code": "Os(egz.0)", "exam": true, "who": "TrPa", "room": "", "grp": "242I; 245I", "note": "Egzamin zerowy z Baz danych (i przeniesiony wykład)"},
+    {"date": "2027-01-18", "hours": [3], "code": "ja(ćw)", "exam": true, "note": "Egzamin"}
     {"date": "2026-12-04", "hours": [2, 4],  "code": "Bsp1(lab)", "who": "TrPa", "room": "", "grp": "245IC_A1",   "note": "Laboratorium z Bezpieczeństwa systemów przechowywania danych przeniesione z 16.10"},
     {"date": "2026-12-18", "hours": [1, 3],  "code": "Bsp1(lab)", "who": "TrPa", "room": "", "grp": "245IC_A1",   "note": "Laboratorium z Bezpieczeństwa systemów przechowywania danych przeniesione z 23.10 na godz. 1–3"},
     {"date": "2026-12-15", "hours": [3, 5],  "code": "Bsp1(wy)",  "who": "TrPa", "room": "", "grp": "245IC_A1",   "note": "Wykład z Bezpieczeństwa systemów przechowywania danych przeniesiony z 20.10"},
