@@ -87,7 +87,6 @@ body{padding:8px}h1{font-size:17px}.sub{display:none}
 <details id="lg"><summary>Legenda</summary><div class="legend" id="leg"></div></details>
 <div class="wrap" id="plan"></div>
 <p class="src">Dane z planu AMW (stan z __UPD__). <a href="https://www.wme.amw.gdynia.pl/xml/245IC_.htm" target="_blank" rel="noopener">Otwórz aktualny plan na stronie uczelni</a></p>
-<details id="clog" hidden><summary>Zastosowane korekty ręczne</summary><ul id="cl" style="margin:6px 0 0;padding-left:18px;font-size:12px;line-height:1.5"></ul></details>
 <div id="det"></div>
 <script>
 const META=__META__;
@@ -118,7 +117,7 @@ DAYS.forEach((dn,d)=>{
   add("hr","",2,1);g.lastChild.style.justifyContent="center";g.lastChild.innerHTML=`<span class="g">godz.</span><span class="dn">${dn}</span>`;
   const dates=[];
   for(let w=0;w<n;w++){const dt=new Date(META.dates[d][w]+"T00:00:00");dates.push(dt);
-    const xm=EXD.get(META.dates[d][w]);const dhe=add("dh"+(dt.toDateString()===tk?" today":"")+(xm?" exd":""),`${String(dt.getDate()).padStart(2,"0")}.${String(dt.getMonth()+1).padStart(2,"0")}${xm?"✎":""}`,3+w,1);if(xm)dhe.title="Egzamin: "+xm.note;}
+    const xm=EXD.get(META.dates[d][w]);const dhe=add("dh"+(dt.toDateString()===tk?" today":"")+(xm?" exd":""),`${String(dt.getDate()).padStart(2,"0")}.${String(dt.getMonth()+1).padStart(2,"0")}`,3+w,1);if(xm)dhe.title="Egzamin: "+xm.note;}
   dates.forEach((dt,w)=>{if(dt.toDateString()===tk)add("tdy","",3+w,2,null,r+2)});
   for(let h=1;h<=r;h++){
     add("hr",`<b>${h}</b><em>${T[h-1]||""}</em>`,2,h+1);
@@ -136,12 +135,11 @@ DAYS.forEach((dn,d)=>{
 const leg=document.getElementById("leg");
 [...new Set(META.dates.flat().map(s=>+s.slice(5,7)))].forEach(m=>leg.insertAdjacentHTML("beforeend",`<span><i style="background:var(--m${m})"></i>${MN[m-1]}</span>`));
 Object.entries(SUBJ).forEach(([k,v])=>leg.insertAdjacentHTML("beforeend",`<span><i class="${k}"></i>${k} – ${v}</span>`));
-if((META.exams&&META.exams.length)||E.some(e=>e[14]))leg.insertAdjacentHTML("beforeend",`<span><i class="exsw"></i>egzamin ✎</span>`);
+if((META.exams&&META.exams.length)||E.some(e=>e[14]))leg.insertAdjacentHTML("beforeend",`<span><i class="exsw"></i>egzamin</span>`);
 if(E.some(e=>e[13]))leg.insertAdjacentHTML("beforeend",`<span><i class="cxsw">✕</i>odwołane zajęcia</span>`);
 if(E.some(e=>e[9]&&!e[13]))leg.insertAdjacentHTML("beforeend",`<span><i class="chgsw"></i>ręczna zmiana planu</span>`);
 Object.entries(NAMES).forEach(([k,v])=>leg.insertAdjacentHTML("beforeend",`<span>${k} – ${v}</span>`));
 
-if(META.log&&META.log.length){document.getElementById("cl").innerHTML=META.log.map(x=>`<li>${x.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</li>`).join("");document.getElementById("clog").hidden=false}
 const tabs=document.getElementById("tabs"),det=document.getElementById("det");
 let ALL=false,CUR=0;
 function pick(i){CUR=i;out.classList.toggle("all",ALL);G.forEach((g,k)=>g.classList.toggle("on",ALL||k===i));[...tabs.children].forEach(b=>{const k=b.dataset.k;b.setAttribute("aria-selected",k==="all"?ALL:(k!==undefined&&!ALL&&+k===i))});

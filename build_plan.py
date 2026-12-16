@@ -209,7 +209,8 @@ def apply_overrides(events, meta, path):
             meta.setdefault("exams", []).append({"d": ds[0], "code": code, "note": a.get("note", "Egzamin")})
         events.append(ev)
         log.append(f"✓ dodano {'egzamin' if exam else 'zajęcia'} {ds[0]} {code} (godz. {r1}–{r2})")
-    meta["log"] = log
+    for l in log: print(l)                      # raport zawsze w logu Actions; na stronie tylko gdy w overrides.json jest "debug": true
+    if ov.get("debug"): meta["log"] = log
     return crosses + events        # krzyżyki (odwołane zajęcia) rysowane jako pierwsze, pod nowymi blokami
 
 def main():
@@ -217,6 +218,7 @@ def main():
     a = ap.parse_args()
     ev, meta = extract(load(a.src))
     ev = apply_overrides(ev, meta, Path(__file__).parent / "overrides.json")
+    for line in meta.pop("log", []): print(line)          # raport korekt tylko w logu Actions, nie na stronie
     t = (Path(__file__).parent / "template.html").read_text(encoding="utf-8")
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     t = t.replace("__EVENTS__", dump(ev)).replace("__META__", dump(meta)).replace("__UPD__", meta["upd"])
